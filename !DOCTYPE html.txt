@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>3 Timers Widget</title>
+<style>
+  body {
+    font-family: monospace;
+    background: #fff;
+    color: #000;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .timer {
+    border: 2px solid #000;
+    padding: 15px;
+    width: 120px;
+    text-align: center;
+  }
+
+  .display {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  button {
+    margin: 2px;
+    padding: 5px 8px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #000;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<div id="timers"></div>
+
+<script>
+function createTimer(id) {
+  let time = 0;
+  let interval = null;
+
+  const container = document.createElement("div");
+  container.className = "timer";
+
+  const display = document.createElement("div");
+  display.className = "display";
+  display.textContent = "00:00";
+
+  const startBtn = document.createElement("button");
+  startBtn.textContent = "ON";
+
+  const stopBtn = document.createElement("button");
+  stopBtn.textContent = "OFF";
+
+  const resetBtn = document.createElement("button");
+  resetBtn.textContent = "RESET";
+
+  function updateDisplay() {
+    const min = String(Math.floor(time / 60)).padStart(2, '0');
+    const sec = String(time % 60).padStart(2, '0');
+    display.textContent = `${min}:${sec}`;
+  }
+
+  startBtn.onclick = () => {
+    if (!interval) {
+      interval = setInterval(() => {
+        time++;
+        updateDisplay();
+      }, 1000);
+    }
+  };
+
+  stopBtn.onclick = () => {
+    clearInterval(interval);
+    interval = null;
+  };
+
+  resetBtn.onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    time = 0;
+    updateDisplay();
+  };
+
+  container.appendChild(display);
+  container.appendChild(startBtn);
+  container.appendChild(stopBtn);
+  container.appendChild(resetBtn);
+
+  return container;
+}
+
+// タイマー3つ生成
+const timersDiv = document.getElementById("timers");
+for (let i = 1; i <= 3; i++) {
+  timersDiv.appendChild(createTimer(i));
+}
+</script>
+
+</body>
+</html>
